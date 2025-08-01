@@ -1,0 +1,103 @@
+create database faculdade;
+
+use faculdade;
+
+
+CREATE TABLE tbl_aluno (
+    id_aluno INT PRIMARY KEY,
+    nome VARCHAR(100),
+    cpf CHAR(14),
+    data_nascimento DATE,
+    telefone VARCHAR(45)
+);
+
+CREATE TABLE tbl_professor (
+    id_tbl_professor INT PRIMARY KEY,
+    cpf CHAR(14),
+    nome VARCHAR(45),
+    email VARCHAR(45),
+    telefone VARCHAR(45),
+    formacao VARCHAR(45)
+);
+
+CREATE TABLE turmas (
+    id_turmas INT PRIMARY KEY,
+    semestre VARCHAR(45),
+    ano VARCHAR(45)
+);
+
+CREATE TABLE tbl_cursos (
+    id_tbl_cursos INT PRIMARY KEY,
+    nome VARCHAR(45),
+    carga_horaria TIME,
+    descricao VARCHAR(100)
+);
+
+CREATE TABLE tbl_disciplina (
+    id_tbl_disciplina INT PRIMARY KEY,
+    nome VARCHAR(45),
+    carga_horaria VARCHAR(45),
+    id_tbl_professor INT,
+    FOREIGN KEY (id_tbl_professor) REFERENCES tbl_professor(id_tbl_professor)
+);
+
+CREATE TABLE tbl_nota (
+    id_tbl_nota INT PRIMARY KEY,
+    nota_aluno VARCHAR(45),
+    id_tbl_disciplina INT,
+    FOREIGN KEY (id_tbl_disciplina) REFERENCES tbl_disciplina(id_tbl_disciplina)
+);
+
+CREATE TABLE tbl_endereco_aluno (
+    id_endereco INT PRIMARY KEY,
+    bairro VARCHAR(65),
+    cep VARCHAR(65),
+    estado VARCHAR(65),
+    logradouro VARCHAR(65),
+    cidade VARCHAR(65),
+    id_aluno INT,
+    FOREIGN KEY (id_aluno) REFERENCES tbl_aluno(id_aluno)
+);
+
+CREATE TABLE tbl_endereco_professor (
+    id_endereco INT PRIMARY KEY,
+    bairro VARCHAR(65),
+    cep VARCHAR(65),
+    estado VARCHAR(65),
+    logradouro VARCHAR(65),
+    cidade VARCHAR(65),
+    id_tbl_professor INT,
+    FOREIGN KEY (id_tbl_professor) REFERENCES tbl_professor(id_tbl_professor)
+);
+
+CREATE TABLE tbl_aluno_turmas (
+    id_tbl_aluno_turma INT PRIMARY KEY,
+    id_aluno INT,
+    id_turmas INT,
+    FOREIGN KEY (id_aluno) REFERENCES tbl_aluno(id_aluno),
+    FOREIGN KEY (id_turmas) REFERENCES turmas(id_turmas)
+);
+
+CREATE TABLE tbl_aluno_cursos (
+    id_tbl_aluno_cursos INT PRIMARY KEY,
+    id_aluno INT,
+    id_tbl_cursos INT,
+    FOREIGN KEY (id_aluno) REFERENCES tbl_aluno(id_aluno),
+    FOREIGN KEY (id_tbl_cursos) REFERENCES tbl_cursos(id_tbl_cursos)
+);
+
+CREATE TABLE tbl_cursos_disciplina (
+    id_tbl_cursos_disciplina INT PRIMARY KEY,
+    id_tbl_cursos INT,
+    id_tbl_disciplina INT,
+    FOREIGN KEY (id_tbl_cursos) REFERENCES tbl_cursos(id_tbl_cursos),
+    FOREIGN KEY (id_tbl_disciplina) REFERENCES tbl_disciplina(id_tbl_disciplina)
+);
+
+CREATE TABLE tbl_aluno_nota (
+    id_tbl_aluno_nota INT PRIMARY KEY,
+    id_aluno INT,
+    id_tbl_nota INT,
+    FOREIGN KEY (id_aluno) REFERENCES tbl_aluno(id_aluno),
+    FOREIGN KEY (id_tbl_nota) REFERENCES tbl_nota(id_tbl_nota)
+);
